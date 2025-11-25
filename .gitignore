@@ -1,0 +1,44 @@
+# ROS2
+install/
+build/
+log/
+*.egg-info/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+
+# ROS bags (large files)
+*.db3
+*.bag
+
+# Trained models (can be large)
+*.pth
+*.onnx
+*.h5
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# macOS
+.DS_Store
+
+# ESP-IDF
+build/
+sdkconfig.old
+
+# Data (add specific datasets to track if needed)
+data/rosbags/*.bag
+data/rosbags/*.db3
+
+# Keep structure but ignore content
+!data/rosbags/.gitkeep
+!data/labels/.gitkeep

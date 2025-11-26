@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """
-WiFi Sensing Launch File
-Launches both WiFi driver and features nodes
+WiFi Processing Launch File
+Launches WiFi CSI node for obstacle detection
 
 Author: Shamant Mallikarjunappa
-Date: November 2024
+Package: wifi_processing
 """
 
 from launch import LaunchDescription
@@ -14,11 +14,11 @@ from launch.substitutions import LaunchConfiguration
 
 
 def generate_launch_description():
-    # Declare launch arguments
+    # Launch arguments
     serial_port_arg = DeclareLaunchArgument(
         'serial_port',
         default_value='/dev/ttyUSB0',
-        description='Serial port for ESP32 RX (e.g., /dev/ttyUSB0, /dev/ttyUSB2, /dev/esp32_rx)'
+        description='ESP32 serial port (e.g., /dev/ttyUSB0, /dev/ttyUSB2)'
     )
     
     baud_rate_arg = DeclareLaunchArgument(
@@ -30,7 +30,7 @@ def generate_launch_description():
     history_size_arg = DeclareLaunchArgument(
         'history_size',
         default_value='50',
-        description='Number of packets to keep in history for variance computation'
+        description='Packet history size for variance computation'
     )
     
     motion_threshold_arg = DeclareLaunchArgument(
@@ -39,31 +39,20 @@ def generate_launch_description():
         description='Variance threshold for motion detection'
     )
     
-    # WiFi Driver Node
-    wifi_driver_node = Node(
-        package='wifi_sensing',
-        executable='wifi_driver_node.py',
-        name='wifi_driver_node',
+    # WiFi CSI Node
+    wifi_csi_node = Node(
+        package='wifi_processing',
+        executable='wifi_csi_node.py',
+        name='wifi_csi_node',
         output='screen',
         parameters=[{
             'serial_port': LaunchConfiguration('serial_port'),
             'baud_rate': LaunchConfiguration('baud_rate'),
             'timeout': 1.0,
-            'reconnect_delay': 5.0
-        }],
-        emulate_tty=True
-    )
-    
-    # WiFi Features Node
-    wifi_features_node = Node(
-        package='wifi_sensing',
-        executable='wifi_features_node.py',
-        name='wifi_features_node',
-        output='screen',
-        parameters=[{
+            'reconnect_delay': 5.0,
             'history_size': LaunchConfiguration('history_size'),
             'motion_threshold': LaunchConfiguration('motion_threshold'),
-            'min_history_for_variance': 5
+            'min_history': 5
         }],
         emulate_tty=True
     )
@@ -73,6 +62,5 @@ def generate_launch_description():
         baud_rate_arg,
         history_size_arg,
         motion_threshold_arg,
-        wifi_driver_node,
-        wifi_features_node,
+        wifi_csi_node,
     ])

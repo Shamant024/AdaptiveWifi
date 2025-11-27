@@ -17,7 +17,7 @@ def generate_launch_description():
     # Launch arguments
     serial_port_arg = DeclareLaunchArgument(
         'serial_port',
-        default_value='/dev/ttyUSB1',
+        default_value='/dev/ttyUSB0',
         description='ESP32 serial port (e.g., /dev/ttyUSB0, /dev/ttyUSB2)'
     )
     

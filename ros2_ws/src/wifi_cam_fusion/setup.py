@@ -23,6 +23,7 @@ setup(
             'fusion_node = wifi_cam_fusion.fusion_node:main',
             'decision_ui_node = wifi_cam_fusion.decision_ui_node:main',
             'wifi_adapter_node = wifi_cam_fusion.wifi_adapter_node:main',
+            'fusion_dashboard_node = wifi_cam_fusion.fusion_dashboard_node:main',
         ],
     },
 )
